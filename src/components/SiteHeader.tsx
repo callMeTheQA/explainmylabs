@@ -29,6 +29,9 @@ export function SiteHeader({ onUnlock }: Props) {
           <a href="/#news" className="nav-link">
             News
           </a>
+          <Link href="/guides" className="nav-link">
+            Guides
+          </Link>
           <Link href="/pricing" className="nav-link">
             Pricing
           </Link>

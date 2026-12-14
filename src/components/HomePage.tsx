@@ -12,6 +12,7 @@ import {
 } from "@/components/SiteSections";
 import { NewsSection } from "@/components/NewsSection";
 import { WalkthroughSection } from "@/components/WalkthroughSection";
+import { DifferentiatorSection } from "@/components/DifferentiatorSection";
 import { DISCLAIMER_SHORT, PRICE_USD } from "@/lib/types";
 
 export function HomePage() {
@@ -102,6 +103,7 @@ export function HomePage() {
         </div>
 
         <HelperTips />
+        <DifferentiatorSection />
         <WalkthroughSection />
         <LabReviewer onNeedUnlock={() => setUnlockOpen(true)} />
         <NewsSection />

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
 import { getSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,16 +10,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     [
       { path: "/", changeFrequency: "weekly", priority: 1 },
       { path: "/pricing", changeFrequency: "monthly", priority: 0.9 },
+      { path: "/guides", changeFrequency: "weekly", priority: 0.85 },
       { path: "/enter", changeFrequency: "monthly", priority: 0.7 },
       { path: "/contact", changeFrequency: "monthly", priority: 0.6 },
       { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
       { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
     ];
 
-  return paths.map((item) => ({
+  const pages = paths.map((item) => ({
     url: `${siteUrl}${item.path === "/" ? "" : item.path}`,
     lastModified: now,
     changeFrequency: item.changeFrequency,
     priority: item.priority,
   }));
+
+  const guides = GUIDES.map((guide) => ({
+    url: `${siteUrl}/guides/${guide.slug}`,
+    lastModified: new Date(guide.published),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...pages, ...guides];
 }
