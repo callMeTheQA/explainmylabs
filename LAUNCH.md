@@ -62,3 +62,11 @@ Price in the UI must match the Polar product amount.
 - Never “AI doctor”, “diagnoses X”, “guaranteed accurate”
 - Keep checkbox + Terms medical disclaimer before analyze / pay
 - Prompt already refuses diagnosis / prescriptions — keep it that way
+
+## SEO & ads (after domain is live)
+
+1. Confirm `NEXT_PUBLIC_APP_URL=https://explainmyblood.com` on Vercel and redeploy.
+2. Google Search Console → add `https://explainmyblood.com` → verify DNS TXT or HTML tag → submit `https://explainmyblood.com/sitemap.xml`.
+3. Bing Webmaster Tools (optional) → import from Google or submit sitemap.
+4. Ads: start with Google Ads / Meta Ads to landing page; compliance copy must say **educational / not medical advice**. Avoid “diagnose”, “treat”, “cure”.
+5. Share OG preview: `https://www.opengraph.xyz/url/https%3A%2F%2Fexplainmyblood.com`

@@ -44,7 +44,7 @@ export const FULL_CHAR_LIMIT = 20000;
 export const PRICE_USD = "6.99";
 export const UNLOCK_STORAGE_KEY = "explainmylabs-unlock";
 export const SUPPORT_EMAIL =
-  process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@explainmylabs.app";
+  process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@explainmyblood.com";
 
 export const DISCLAIMER_SHORT =
   "Educational AI review only — not a medical diagnosis, not a lab report, and not a substitute for a licensed clinician.";

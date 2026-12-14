@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { LegalShell } from "@/components/LegalShell";
 import { SUPPORT_EMAIL } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Contact ExplainMyLabs support about unlocks, privacy, or the product. We cannot provide medical advice or interpret labs by email.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

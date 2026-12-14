@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
 import { SUPPORT_EMAIL } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How ExplainMyLabs handles lab text, payments via Polar, and contact messages. Built to avoid creating a patient record.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

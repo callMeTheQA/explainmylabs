@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
 import { PRICE_USD, SUPPORT_EMAIL } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Terms & Medical Disclaimer",
+  description:
+    "Terms of use and medical disclaimer for ExplainMyLabs. Educational AI only — not a diagnosis, treatment, or substitute for a licensed clinician.",
+  alternates: { canonical: "/terms" },
+  robots: { index: true, follow: true },
+};
 
 export default function TermsPage() {
   return (
