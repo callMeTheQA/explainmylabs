@@ -271,14 +271,19 @@ export function LabReviewer({ onNeedUnlock }: Props) {
             </span>
           </label>
 
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
             <button
               type="button"
               disabled={isPending || !acceptedTerms}
               onClick={analyze}
               className="btn-accent px-5 text-sm"
+              title={!acceptedTerms ? "Accept the medical disclaimer to continue" : undefined}
             >
-              {isPending ? "Reviewing…" : "Review my results"}
+              {isPending
+                ? "Reviewing…"
+                : !acceptedTerms
+                  ? "Accept disclaimer to continue"
+                  : "Review my results"}
             </button>
             <button
               type="button"
@@ -293,6 +298,11 @@ export function LabReviewer({ onNeedUnlock }: Props) {
               Clear
             </button>
           </div>
+          {!acceptedTerms ? (
+            <p className="mt-2 text-xs text-ink-soft">
+              Tick the disclaimer above to enable review. Educational only — not a diagnosis.
+            </p>
+          ) : null}
 
           {error ? (
             <p className="mt-4 rounded-xl border border-[var(--highlight)]/40 bg-[rgba(224,122,95,0.1)] px-3 py-3 text-sm text-ink">
@@ -303,26 +313,35 @@ export function LabReviewer({ onNeedUnlock }: Props) {
 
         <div className="panel-surface rounded-[1.5rem] p-4 sm:p-5">
           {!result ? (
-            <div className="flex h-full min-h-[360px] flex-col justify-center">
+            <div className="flex h-full min-h-[360px] flex-col justify-center opacity-90">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-                Outcome
+                Sample outcome preview
               </p>
-              <h3 className="font-display mt-2 text-2xl leading-snug text-ink">Your review will land here</h3>
+              <h3 className="font-display mt-2 text-2xl leading-snug text-ink">Mixed signals</h3>
               <p className="mt-3 text-sm leading-6 text-ink-soft">
-                You’ll see what’s looking okay, what sits outside printed ranges, calm
-                educational associations, and questions worth asking your doctor.
+                Example of what a review looks like after you accept the disclaimer and hit Review.
+                Live output uses your pasted numbers vs printed ranges.
               </p>
-              <div className="reveal-stagger mt-6 grid gap-3">
-                {["What’s good", "What’s flagged", "What it might mean", "Ask your clinician"].map(
-                  (label) => (
-                    <div
-                      key={label}
-                      className="rounded-xl border border-[var(--line)] bg-paper-deep/50 px-4 py-3 text-sm text-ink-soft transition hover:border-[var(--hover-outline)] hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-[var(--hover-outline)]"
-                    >
-                      {label}
-                    </div>
-                  ),
-                )}
+              <div className="mt-5 space-y-2">
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium text-ink">Hemoglobin</p>
+                    <span className="status-pill status-in_range">In range</span>
+                  </div>
+                  <p className="mt-1 text-xs text-ink-soft">13.8 within 13.0–17.0 g/dL</p>
+                </div>
+                <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium text-ink">LDL Cholesterol</p>
+                    <span className="status-pill status-high">High</span>
+                  </div>
+                  <p className="mt-1 text-xs text-ink-soft">
+                    Above printed range — discuss with your clinician
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--line)] bg-paper-deep/50 px-3 py-3 text-sm text-ink-soft">
+                  Ask your clinician: Does this LDL goal fit my history?
+                </div>
               </div>
             </div>
           ) : (

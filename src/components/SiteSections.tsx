@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getFaqs } from "@/lib/faq";
-import { PRICE_USD, SUPPORT_EMAIL } from "@/lib/types";
+import { SUPPORT_EMAIL } from "@/lib/types";
 
 export function AboutSection() {
   return (
@@ -53,8 +53,8 @@ export function HelperTips() {
             image: "/images/news-research.jpg",
           },
           {
-            title: "Pay once per session",
-            body: `$${PRICE_USD} unlocks this browser tab. Close the tab, unlock ends. No account.`,
+            title: "Verify the numbers",
+            body: "Every review shows extracted values vs printed ranges so you can spot mismatches before you trust the write-up.",
             image: "/images/news-metabolic.jpg",
           },
         ].map((tip) => (

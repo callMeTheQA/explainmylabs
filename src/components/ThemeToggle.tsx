@@ -3,28 +3,47 @@
 import { useTheme } from "./ThemeProvider";
 import type { ThemePreference } from "@/lib/theme";
 
-const OPTIONS: { id: ThemePreference; label: string }[] = [
-  { id: "light", label: "Light" },
-  { id: "system", label: "Auto" },
-  { id: "dark", label: "Dark" },
-];
+const CYCLE: ThemePreference[] = ["light", "system", "dark"];
 
-export function ThemeToggle() {
+const LABEL: Record<ThemePreference, string> = {
+  light: "Light",
+  system: "Auto",
+  dark: "Dark",
+};
+
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { preference, setPreference } = useTheme();
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        className="inline-flex h-9 items-center rounded-full border border-[var(--line)] bg-[var(--surface-solid)] px-3 text-xs font-semibold text-ink-soft transition hover:text-ink"
+        onClick={() => {
+          const idx = CYCLE.indexOf(preference);
+          setPreference(CYCLE[(idx + 1) % CYCLE.length]);
+        }}
+        aria-label={`Theme: ${LABEL[preference]}. Click to change.`}
+        title={`Theme: ${LABEL[preference]}`}
+      >
+        {LABEL[preference]}
+      </button>
+    );
+  }
 
   return (
     <div className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-solid)] p-1">
-      {OPTIONS.map((opt) => (
+      {CYCLE.map((id) => (
         <button
-          key={opt.id}
+          key={id}
           type="button"
           className={`theme-toggle__btn !h-8 !w-auto px-2.5 text-[11px] font-semibold ${
-            preference === opt.id ? "is-active" : ""
+            preference === id ? "is-active" : ""
           }`}
-          onClick={() => setPreference(opt.id)}
-          aria-pressed={preference === opt.id}
+          onClick={() => setPreference(id)}
+          aria-pressed={preference === id}
         >
-          {opt.label}
+          {LABEL[id]}
         </button>
       ))}
     </div>
