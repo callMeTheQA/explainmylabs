@@ -14,6 +14,9 @@ function factToVerified(fact: LabFact): VerifiedFact {
     rangeLabel: fact.rangeLabel,
     status: fact.status,
     source: fact.source,
+    valueNum: fact.value,
+    low: fact.low,
+    high: fact.high,
   };
 }
 

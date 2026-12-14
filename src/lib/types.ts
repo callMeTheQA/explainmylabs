@@ -21,6 +21,10 @@ export type VerifiedFact = {
   rangeLabel?: string;
   status: MarkerStatus;
   source: "parsed_range" | "value_only";
+  /** Numeric fields for range-bar visualization */
+  valueNum?: number;
+  low?: number;
+  high?: number;
 };
 
 export type AnalysisResult = {

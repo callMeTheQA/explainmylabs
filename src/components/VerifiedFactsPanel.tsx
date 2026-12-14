@@ -1,3 +1,4 @@
+import { RangeBar } from "@/components/RangeBar";
 import type { AnalysisResult } from "@/lib/types";
 
 type Props = {
@@ -40,23 +41,36 @@ export function VerifiedFactsPanel({ result }: Props) {
           No value+range pairs were confidently parsed. Prefer entering markers in the unlocked form.
         </p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 space-y-3">
           {facts.map((fact) => (
             <li
               key={`${fact.name}-${fact.valueLabel}`}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-2 text-sm"
+              className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3 text-sm"
             >
-              <div>
-                <p className="font-medium text-ink">{fact.name}</p>
-                <p className="text-ink-soft">
-                  {fact.valueLabel}
-                  {fact.unit ? ` ${fact.unit}` : ""}
-                  {fact.rangeLabel ? ` · printed range ${fact.rangeLabel}` : " · range unclear"}
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-medium text-ink">{fact.name}</p>
+                  <p className="text-ink-soft">
+                    {fact.valueLabel}
+                    {fact.unit ? ` ${fact.unit}` : ""}
+                    {fact.rangeLabel ? ` · printed range ${fact.rangeLabel}` : " · range unclear"}
+                  </p>
+                </div>
+                <span className={`status-pill status-${fact.status}`}>
+                  {statusLabel(fact.status)}
+                </span>
               </div>
-              <span className={`status-pill status-${fact.status}`}>
-                {statusLabel(fact.status)}
-              </span>
+              {fact.valueNum !== undefined &&
+              (fact.low !== undefined || fact.high !== undefined) ? (
+                <div className="mt-2">
+                  <RangeBar
+                    value={fact.valueNum}
+                    low={fact.low}
+                    high={fact.high}
+                    status={fact.status}
+                  />
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>

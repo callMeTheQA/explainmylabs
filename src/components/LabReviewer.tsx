@@ -9,29 +9,15 @@ import {
   FULL_CHAR_LIMIT,
   PRICE_USD,
   type AnalysisResult,
-  type MarkerStatus,
 } from "@/lib/types";
 import { readStoredUnlockToken } from "@/lib/unlock-client";
 import { extractTextFromPdf, isPdfFile } from "@/lib/extract-pdf-text";
-import { VerifiedFactsPanel } from "@/components/VerifiedFactsPanel";
+import { RangeBar } from "@/components/RangeBar";
+import { ResultsReport } from "@/components/ResultsReport";
 
 type Props = {
   onNeedUnlock: () => void;
 };
-
-function statusLabel(status: MarkerStatus) {
-  if (status === "in_range") return "In range";
-  if (status === "high") return "High";
-  if (status === "low") return "Low";
-  return "Unclear";
-}
-
-function overallLabel(overall: AnalysisResult["overall"]) {
-  if (overall === "mostly_in_range") return "Mostly in range";
-  if (overall === "mixed") return "Mixed signals";
-  if (overall === "needs_attention") return "Discuss with a clinician";
-  return "Needs clearer data";
-}
 
 export function LabReviewer({ onNeedUnlock }: Props) {
   const [text, setText] = useState(SAMPLE_LABS[0].text);
@@ -322,22 +308,24 @@ export function LabReviewer({ onNeedUnlock }: Props) {
                 Example of what a review looks like after you accept the disclaimer and hit Review.
                 Live output uses your pasted numbers vs printed ranges.
               </p>
-              <div className="mt-5 space-y-2">
+              <div className="mt-5 space-y-3">
                 <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-ink">Hemoglobin</p>
+                    <p className="text-sm font-medium text-ink">Hemoglobin · 13.8 g/dL</p>
                     <span className="status-pill status-in_range">In range</span>
                   </div>
-                  <p className="mt-1 text-xs text-ink-soft">13.8 within 13.0–17.0 g/dL</p>
+                  <div className="mt-2">
+                    <RangeBar value={13.8} low={13} high={17} status="in_range" />
+                  </div>
                 </div>
                 <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-ink">LDL Cholesterol</p>
+                    <p className="text-sm font-medium text-ink">LDL · 148 mg/dL</p>
                     <span className="status-pill status-high">High</span>
                   </div>
-                  <p className="mt-1 text-xs text-ink-soft">
-                    Above printed range — discuss with your clinician
-                  </p>
+                  <div className="mt-2">
+                    <RangeBar value={148} high={100} status="high" />
+                  </div>
                 </div>
                 <div className="rounded-xl border border-[var(--line)] bg-paper-deep/50 px-3 py-3 text-sm text-ink-soft">
                   Ask your clinician: Does this LDL goal fit my history?
@@ -345,136 +333,13 @@ export function LabReviewer({ onNeedUnlock }: Props) {
               </div>
             </div>
           ) : (
-            <div className="reveal space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-                    Outcome · {result.mode}
-                  </p>
-                  <h3 className="font-display mt-1 text-2xl leading-snug text-ink">
-                    {overallLabel(result.overall)}
-                  </h3>
-                </div>
-                <span className={`status-pill status-${result.overall === "mostly_in_range" ? "in_range" : result.overall === "needs_attention" ? "attention" : "watch"}`}>
-                  {overallLabel(result.overall)}
-                </span>
-              </div>
-
-              <p className="text-sm leading-7 text-ink-soft">{result.summary}</p>
-
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--accent-soft)] px-4 py-3 text-xs leading-5 text-ink-soft">
-                {DISCLAIMER_SHORT} If you feel unwell or this is an emergency, seek local
-                emergency care — do not wait on this tool.
-              </div>
-
-              <VerifiedFactsPanel result={result} />
-
-              <section>
-                <h4 className="text-sm font-semibold text-ink">Looking okay</h4>
-                <ul className="reveal-stagger mt-2 space-y-2">
-                  {result.goodNews.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-xl border border-[var(--line)] bg-paper-deep/40 px-3 py-2.5 text-sm leading-6 text-ink-soft transition hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-[var(--hover-outline)]"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h4 className="text-sm font-semibold text-ink">Markers</h4>
-                <div className="reveal-stagger mt-2 space-y-2">
-                  {result.markers.map((marker) => (
-                    <article
-                      key={`${marker.name}-${marker.value}`}
-                      className="rounded-xl border border-[var(--line)] bg-[var(--surface-solid)] px-3 py-3 transition hover:-translate-y-0.5 hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-[var(--hover-outline)]"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-medium text-ink">{marker.name}</p>
-                        <span className={`status-pill status-${marker.status}`}>
-                          {statusLabel(marker.status)}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-sm text-ink-soft">
-                        {marker.value}
-                        {marker.unit ? ` ${marker.unit}` : ""}
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-ink-soft">{marker.note}</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-
-              <section>
-                <h4 className="text-sm font-semibold text-ink">Flags</h4>
-                <ul className="mt-2 space-y-2">
-                  {result.flags.map((flag) => (
-                    <li
-                      key={flag.title}
-                      className="rounded-xl border border-[var(--line)] px-3 py-3 transition hover:outline hover:outline-2 hover:outline-offset-2 hover:outline-[var(--hover-outline)]"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="font-medium text-ink">{flag.title}</p>
-                        <span className={`status-pill status-${flag.severity}`}>{flag.severity}</span>
-                      </div>
-                      <p className="mt-1 text-sm leading-6 text-ink-soft">{flag.why}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h4 className="text-sm font-semibold text-ink">
-                  What that might relate to (educational)
-                </h4>
-                <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">
-                  {result.possibleAssociations.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-
-              <section>
-                <h4 className="text-sm font-semibold text-ink">Ask your clinician</h4>
-                <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-6 text-ink-soft">
-                  {result.questionsForDoctor.map((q) => (
-                    <li key={q}>{q}</li>
-                  ))}
-                </ol>
-              </section>
-
-              {result.truncated ? (
-                <p className="text-xs text-ink-soft">
-                  Input was truncated to the current plan limit. Unlock for ${PRICE_USD} for longer
-                  panels.
-                </p>
-              ) : null}
-
-              {unlockToken ? (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <button
-                    type="button"
-                    className="btn-secondary px-4 text-sm"
-                    onClick={() => exportAnalysisPdf(result)}
-                  >
-                    Download PDF
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-ghost px-4 text-sm"
-                    onClick={() => exportAnalysisCsv(result)}
-                  >
-                    Download CSV
-                  </button>
-                </div>
-              ) : (
-                <button type="button" className="btn-primary px-4 text-sm" onClick={onNeedUnlock}>
-                  Unlock exports · ${PRICE_USD}
-                </button>
-              )}
-            </div>
+            <ResultsReport
+              result={result}
+              unlocked={Boolean(unlockToken)}
+              onNeedUnlock={onNeedUnlock}
+              onExportPdf={() => exportAnalysisPdf(result)}
+              onExportCsv={() => exportAnalysisCsv(result)}
+            />
           )}
         </div>
       </div>
