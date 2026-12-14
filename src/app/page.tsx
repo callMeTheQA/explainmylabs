@@ -1,69 +1,116 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { LabReviewer } from "@/components/LabReviewer";
+import { UnlockModal } from "@/components/UnlockModal";
+import { SiteHeader } from "@/components/SiteHeader";
+import {
+  AboutSection,
+  FaqSection,
+  HelperTips,
+  SiteFooter,
+} from "@/components/SiteSections";
+import { NewsSection } from "@/components/NewsSection";
+import { WalkthroughSection } from "@/components/WalkthroughSection";
+import { DISCLAIMER_SHORT, PRICE_USD } from "@/lib/types";
 
 export default function Home() {
+  const [unlockOpen, setUnlockOpen] = useState(false);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <SiteHeader onUnlock={() => setUnlockOpen(true)} />
+
+      <main className="relative z-[1] flex-1">
+        <section className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 pb-12 pt-4 sm:gap-10 sm:px-5 sm:pb-16 sm:pt-6 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[1.02fr_0.98fr] lg:pb-10">
+          <div className="reveal max-w-xl">
+            <p className="font-display text-4xl leading-[1.12] tracking-tight text-ink sm:text-6xl md:text-7xl">
+              ExplainMyLabs
+            </p>
+            <h1 className="mt-4 max-w-lg text-xl leading-normal text-ink sm:mt-5 sm:text-3xl sm:leading-snug">
+              Blood results,{" "}
+              <span className="accent-underline">in plain English</span>.
+            </h1>
+            <p className="mt-4 max-w-md text-base leading-7 text-ink-soft sm:text-lg">
+              Paste or upload your panel. Get a short AI review of what’s looking okay, what’s
+              flagged, and what that might mean — plus questions for your doctor.
+            </p>
+            <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href="#review" className="btn-accent px-5 text-sm">
+                Review my results
+              </a>
+              <a href="/pricing" className="btn-secondary px-5 text-sm">
+                See pricing
+              </a>
+              <a href="#walkthrough" className="btn-ghost px-5 text-sm">
+                Watch 1‑min walkthrough
+              </a>
+            </div>
+            <p className="mt-5 max-w-md text-xs leading-5 text-ink-soft">
+              Free preview · Full unlock ${PRICE_USD} per session. We do not store your lab text.{" "}
+              {DISCLAIMER_SHORT}{" "}
+              <a href="/terms" className="soft-link">
+                Terms & Medical Disclaimer
+              </a>
+              {" · "}
+              <a href="#faq" className="soft-link">
+                FAQ
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="reveal-delay relative">
+            <div className="hero-photo-stack relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/hero-desk.jpg"
+                alt="Lab report on a warm wooden desk with tea and soft morning light"
+                className="hero-photo main-photo h-[280px] w-full rounded-[1.6rem] object-cover sm:h-[360px] lg:h-[420px]"
+              />
+              <div className="hero-float absolute -bottom-4 left-3 right-3 rounded-[1.2rem] border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--shadow)] backdrop-blur-md sm:left-auto sm:right-[-0.5rem] sm:bottom-6 sm:w-[280px]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  Sample outcome
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <p className="text-sm font-medium text-ink">LDL Cholesterol</p>
+                  <span className="status-pill status-high">High</span>
+                </div>
+                <p className="mt-2 text-xs leading-5 text-ink-soft">
+                  Outside many printed ranges — discuss with your clinician, not this tool alone.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto mb-6 grid w-full max-w-6xl grid-cols-2 gap-3 px-4 sm:grid-cols-4 sm:px-5">
+          {[
+            { src: "/images/news-blood-tube.jpg", alt: "Blood tube in soft light" },
+            { src: "/images/about-hands.jpg", alt: "Hands with a lab panel" },
+            { src: "/images/news-metabolic.jpg", alt: "Everyday wellness kitchen" },
+            { src: "/images/news-research.jpg", alt: "Research glassware mood" },
+          ].map((shot) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={shot.src}
+              src={shot.src}
+              alt={shot.alt}
+              className="mood-tile h-24 w-full rounded-2xl object-cover sm:h-32"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
+
+        <HelperTips />
+        <WalkthroughSection />
+        <LabReviewer onNeedUnlock={() => setUnlockOpen(true)} />
+        <NewsSection />
+        <AboutSection />
+        <FaqSection />
       </main>
-    </div>
+
+      <SiteFooter />
+      <UnlockModal open={unlockOpen} onClose={() => setUnlockOpen(false)} />
+    </>
   );
 }

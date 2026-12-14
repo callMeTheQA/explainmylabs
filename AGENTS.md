@@ -1,3 +1,22 @@
+# AGENTS.md — ExplainMyLabs
+
+Sibling micro-product to PlainClause: educational blood/lab panel decoder.
+
+## Product rules
+
+- Frame as education, never diagnosis or treatment advice
+- Strong medical disclaimer on hero, review, unlock, terms, exports
+- Polar MoR for Serbia → US/UK/AU/CA payments (no direct Stripe merchant)
+- Session unlock via signed token in `sessionStorage` ($6.99)
+
+## Local
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

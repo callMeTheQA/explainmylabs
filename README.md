@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ExplainMyLabs
 
-## Getting Started
+Explain blood test & lab results in plain English. Paste or upload panel text → short educational AI review of what’s looking okay, what’s flagged, and questions for your clinician.
 
-First, run the development server:
+**Educational AI only — not a diagnosis, not a doctor, not emergency care.**
+
+## Why this name
+
+People search “explain my lab results” / “explain blood test.” **ExplainMyLabs** matches that intent better than a coined brand like LabPlain.
+
+## Stack
+
+- Next.js (App Router)
+- OpenAI (`gpt-4o-mini`) for live analysis
+- Polar (Merchant of Record) for card checkout from a Serbia-based seller
+- Client-side PDF/CSV export for unlocked sessions
+
+## Local setup
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without `OPENAI_API_KEY`, demo mode still runs. Without Polar keys, unlock issues a local demo token.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pricing
 
-## Learn More
+- Free preview (short excerpt)
+- Full unlock **$6.99** / browser session
 
-To learn more about Next.js, take a look at the following resources:
+## Tutorial video
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `public/tutorial/explainmylabs-walkthrough.mp4` (screenshot + voice walkthrough).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Go live
 
-## Deploy on Vercel
+Follow **[LAUNCH.md](./LAUNCH.md)**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — local development
+- `npm run build` — production build
+- `npm run start` — run production server
